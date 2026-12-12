@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character Auction</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Character <span>Auction</span></h1>
+  <button id="roomChip" class="chip" hidden></button>
+</header>
+<p id="toast" role="alert" hidden></p>
+<main>
+
+<section id="home" class="card" hidden>
+  <h2>Play with friends</h2>
+  <p class="muted">2 to 4 players. Bid virtual points for characters. Highest total power wins.</p>
+  <form id="enterForm">
+    <label>Your name<input id="name" maxlength="20" required autocomplete="nickname"></label>
+    <label>Your virtual points<input id="points" type="number" min="1" max="1000000000" step="1" required inputmode="numeric" placeholder="e.g. 1000"></label>
+    <label>Room code <small>(only to join a friend)</small><input id="code" maxlength="5" autocapitalize="characters" autocomplete="off"></label>
+    <button name="join" class="primary">Join room</button>
+    <button name="create">Create a new room</button>
+  </form>
+</section>
+
+<section id="game" hidden>
+  <div id="stage" class="card"></div>
+
+  <div id="bidBox" class="card" hidden>
+    <div class="quick">
+      <button data-add="0" class="primary"></button>
+      <button data-add="10"></button>
+      <button data-add="50"></button>
+    </div>
+    <form id="bidForm">
+      <input id="bidAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Your own amount" aria-label="Your own bid amount" required>
+      <button>Bid</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Players</h2>
+    <div id="players"></div>
+  </div>
+
+  <div class="card">
+    <h2>Characters</h2>
+    <form id="charForm" hidden>
+      <input id="cName" maxlength="40" placeholder="Character name" aria-label="Character name" required>
+      <input id="cPower" type="number" min="0" step="1" placeholder="Power" aria-label="Power" inputmode="numeric" required>
+      <input id="cPrice" type="number" min="1" step="1" placeholder="Start price" aria-label="Starting price" inputmode="numeric" required>
+      <button class="primary">Add</button>
+    </form>
+    <div id="characters"></div>
+  </div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
